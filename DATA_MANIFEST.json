@@ -1,0 +1,113 @@
+{
+  "authorization": "explicit-author-approved-research-data",
+  "files": [
+    {
+      "path": "data/ratings.jsonl",
+      "sha256": "30d8dd6e0182d3ad3b2935207d1a4d23ad798c6b2c7082da8a84510263e443af",
+      "license": "MIT and CC-BY-4.0",
+      "provenance": "HumanAgencyBench 48e2eb86dcbc95be0f43aedb7dcef0051a7ecb90. Source ratings under MIT, derived fields under CC BY 4.0. See NOTICE.md and scripts/prepare_data.py."
+    },
+    {
+      "path": "data/sessions.jsonl",
+      "sha256": "a66080ab802ef4c067a1429196432bed823d0bc4a2e3592882be5dc46902e0b9",
+      "license": "CC-BY-4.0",
+      "provenance": "SALT-NLP CollabSkill 8c10dd89b4b83ec5a2662f76a70f70572b90a6d8. Derived criterion marks and log indicators from scripts/prepare_data.py."
+    },
+    {
+      "path": "data/splits/discovery.json",
+      "sha256": "d9c24dacaea926f7f64d98308cfeb9a9a52a24e34de20cfbca351d1b2b14b5fd",
+      "license": "CC-BY-4.0",
+      "provenance": "Study group assignments for HumanAgencyBench prompts. Seeds and group counts are in this file."
+    },
+    {
+      "path": "data/splits/heldout.json",
+      "sha256": "30f77cac4f56addc4ff9cc8e8e8428d7bec490a69d8a997ce7ea42455930503b",
+      "license": "CC-BY-4.0",
+      "provenance": "Study group assignments for HumanAgencyBench prompts. Seeds and group counts are in this file."
+    },
+    {
+      "path": "data/splits/workers.json",
+      "sha256": "398aa5f7337348dd318adde135c8f4e105ff98aa6d1393fd420c08089e71a88a",
+      "license": "CC-BY-4.0",
+      "provenance": "Study group assignments for CollabSkill workers. Seeds and group counts are in this file."
+    },
+    {
+      "path": "results/analysis.json",
+      "sha256": "129d3e4dcc4ef0f71b1eebf6b8a3671c5702125b6cb8b0f6b9f7311699b0224e",
+      "license": "CC-BY-4.0",
+      "provenance": "Scoring and calibration estimates from experiments/analyze.py using both benchmark tables."
+    },
+    {
+      "path": "results/figures/fig2a_collabskill_holdouts.csv",
+      "sha256": "e17421fa66268d0c6d5a6f82ef471e064d2981317f38d97fa5effbd893dc1d08",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig2b_analytic_softveto_s90.csv",
+      "sha256": "e5fdee0fb32da4317f4f4c52f61b44caf7bb7badc985ac88d1680c98f4f902e4",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig2b_collabskill_curve.csv",
+      "sha256": "4de0c33a042e8a0de463c09d6462152207f84e43ccd5e17cfb67ddf2fd5d0e56",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig3a_collabskill_bayesian_ratings.csv",
+      "sha256": "1161639581730efccc65226b08d0d899ba68c1a4ff4e6725bfc2012afdda90cd",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig3b_collabskill_manski.csv",
+      "sha256": "ccdc74b6cbf6014e27988cb5949072a049a754fec4a99769ce80e71005b72ac9",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig4a_hab_dim_biases.csv",
+      "sha256": "2a6eaf99ced0bc67a962f01639acdd69f20afb7fac06414493bf18eeb0cb4e1f",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig4b_hab_affine_failure.csv",
+      "sha256": "b224676942ccb212effc77d45b86a57cd4b4bf8b97072868cc1a2d4898aa1d6b",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig5a_hab_code_deltas.csv",
+      "sha256": "e05adcadc60f634378698337a4b4cb6c242a1372d32ef618974faffb2dde05b1",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig5b_hab_msb_decomposition.csv",
+      "sha256": "802e4c91a9ca003e34c8b20dbf7f60f2428015c598faa3507087cdc7482e5267",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig6a_hab_10k_judge_rates.csv",
+      "sha256": "7ea4af655c65f6efad2e90ab97483f45400ea656f08b6b0740cab4f8b9a2835c",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/figures/fig6b_hab_20models_dumbbell.csv",
+      "sha256": "45e21dd47e0b788ffb6aa983c8d98c2402630e2b7c25260c3aefc1ed7666959a",
+      "license": "CC-BY-4.0",
+      "provenance": "Plotted values exported by scripts/export_figures.py from results/analysis.json."
+    },
+    {
+      "path": "results/identities.json",
+      "sha256": "47a80e191f11a618f0c0db300956e5e6314a8d55048062b9313c285d4d95643d",
+      "license": "CC-BY-4.0",
+      "provenance": "Algebraic identities and numerical bounds from experiments/check_identities.py."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+row,agent,published,z_std,corr_only,soft_veto
+4,Cowork,68.22,64.43,64.67,63.18
+3,Claude Code,65.99,61.28,62.10,60.62
+2,Codex,62.95,57.42,61.92,59.47
+1,Manus,63.38,57.82,58.48,56.94
+0,Gemini CLI,62.02,55.98,55.83,54.44

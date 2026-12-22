@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the study and the source datasets described in DATA.md."
+title: "When rubric scores hide critical failures in human-AI evaluation"
+type: software
+authors:
+  - family-names: Duong
+    given-names: Thanh Tai
+    orcid: "https://orcid.org/0000-0001-7276-8105"
+  - family-names: Le
+    given-names: Tran Duc
+    orcid: "https://orcid.org/0000-0003-3735-0314"
+repository-code: "https://github.com/tranducle/rubric-blind-spots"
+license: MIT

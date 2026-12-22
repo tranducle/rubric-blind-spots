@@ -1,0 +1,145 @@
+{
+  "script": "experiments/check_identities.py",
+  "sympy_version": "1.14.0",
+  "numpy_version": "2.5.3",
+  "all_verified": true,
+  "blocks": [
+    {
+      "id": "ModeI_Prop1_Prop2_Thm1_Counterexample",
+      "symbolic_identities_verified": {
+        "passing_floor_formula": "(tau + 100*w - 100)/w",
+        "passing_floor_70_w04": 25.0,
+        "passing_floor_75_w04": 37.5,
+        "mean_aligned_same_pop_residual": "(1 - w)*(mu_c - mu_c_low - mu_s + mu_s_low)",
+        "mean_aligned_frozen_source_residual": "(1 - w)*(-mu_c_low + mu_c_src + mu_s_low - mu_s_src)",
+        "eq7_stratum_factorization": "E[Y_Z - C | L] = (sigma_C * b / sigma_Z) * (E[Z_S_bar | L] - ((sigma_Z - w)/b) * E[Z_C | L])",
+        "excess_variance_identity": "sigma_Z^2 - (w + b*rho)^2 = b^2 * (1 - rho^2)",
+        "eq8_linear_conditional_expectation_identity": "E[Y_Z - C | C] = ((mu_C - C) / sigma_Z) * (sigma_Z - w - b*rho)"
+      },
+      "written_proof_inequalities": [
+        "For 0 < w < 1, b > 0, |rho| < 1: b^2*(1 - rho^2) > 0 => sigma_Z > |w + b*rho| >= w + b*rho.",
+        "Hence under E[Z_S_bar | C] = rho*Z_C, E[Y_Z - C | C] > 0 whenever C < mu_C.",
+        "Without linear conditional expectation, Eq. (7) alone is necessary and sufficient for positive stratum bias."
+      ],
+      "numerical_counterexample": {
+        "points": [
+          [
+            40,
+            90
+          ],
+          [
+            80,
+            100
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "w": 0.4,
+        "tau": 75.0,
+        "sd_C": 24.944383,
+        "sd_S": 4.714045,
+        "oldham_r": -0.99187,
+        "Y_add_at_40": 70.0,
+        "Y_ma_at_40": 56.0,
+        "Y_Z_at_40": 38.368613,
+        "Y_Z_bias_at_40": -1.631387,
+        "eq7_lhs_EZS": -1.414214,
+        "eq7_rhs_threshold": -1.306663,
+        "eq7_predicts_negative_bias": true
+      }
+    },
+    {
+      "id": "ModeI_Thm2_SoftVeto_HardGate_ComparatorG_Choquet",
+      "symbolic_identities_verified": {
+        "s_le_c_exact_reduction": "(C + psi*(Y_add - C)) - Y_add = (1 - psi)*(1 - w)*(C - S)",
+        "piecewise_boundary_at_tau_minus_gamma": "F(tau - gamma, S) = min(Y_add(tau - gamma, S), tau - gamma); equals tau - gamma iff S >= tau - gamma, and equals Y_add iff S < tau - gamma",
+        "piecewise_boundary_at_tau": "F(tau, S) = w*tau + (1 - w)*S for all S in [0, 100]",
+        "dF_dC_ramp_S_ge_C": "(gamma + (C - S)*(w - 1) + (w - 1)*(C + gamma - tau))/gamma",
+        "dF_dS_ramp_S_ge_C": "-(w - 1)*(C + gamma - tau)/gamma",
+        "exact_coordinate_lipschitz_C": "1 + (1 - w)*(gamma - tau + 100)/gamma",
+        "L_C_at_tau75_gamma10_w04": 3.1,
+        "exact_coordinate_lipschitz_S": "1 - w",
+        "L_S_at_w04": 0.6,
+        "hard_gate_jump_at_tau": "(1 - w) * max(S - tau, 0)",
+        "hard_gate_max_jump_tau75_w04": 15.0,
+        "minimal_feasible_C_slope_bound": "1 + (1 - w)*(100 - tau)/gamma",
+        "minimal_feasible_C_slope_tau75_gamma10_w04": 2.5,
+        "comparator_G_ramp_slope": "(gamma + (tau - 100)*(w - 1))/gamma",
+        "comparator_G_tau_slack": "G_ramp(tau) - Y_add(tau, S) = (1 - w)*(100 - S) >= 0"
+      },
+      "numerical_seam_and_branch_tests": {
+        "F_at_65_0_equals_26": 26.0,
+        "F_at_65_100_equals_65": 65.0,
+        "G_at_65_0_equals_26": 26.0,
+        "G_at_65_100_equals_65": 65.0,
+        "choquet_vs_softveto_at_80_100": {
+          "choquet": 80.0,
+          "soft_veto": 92.0,
+          "uplift_foregone": 12.0
+        },
+        "choquet_vs_softveto_at_80_60": {
+          "choquet": 68.0,
+          "soft_veto": 68.0
+        },
+        "seam_continuity_checked_points": 12
+      }
+    },
+    {
+      "id": "ModeII_Thm3_Prop3a_Prop3b_Structural75",
+      "symbolic_identities_verified": {
+        "minimax_shift_bound": "(B2 - B1) / 2 at c* = -(B1 + B2)/2",
+        "global_affine_exact_feasibility_beta": "(mu1 - mu2)/(y1 - y2)",
+        "global_affine_exact_feasibility_alpha": "(-mu1*y2 + mu2*y1)/(y1 - y2)",
+        "global_affine_coincident_means_infeasibility": "When E[Y|d=1] = E[Y|d=2] and mu1 != mu2, B2_aff - B1_aff = mu1 - mu2 != 0 for all (alpha, beta)",
+        "corollary_msb_worsening": "B2_aff - B2 = alpha - (1 - beta) * E[Y_j | d=2] > 0 iff E[Y_j | d=2] < alpha/(1 - beta) for beta < 1",
+        "general_triangle_cem_decomposition": "CEM = (G_H - |delta_H|) + (G_P - |delta_P|) + 2*min(|delta_H|, |delta_P|) >= 2*min(|delta_H|, |delta_P|) when tier totals oppose",
+        "structural_q2_msb_ens4_upper_bound": "15/2 = 7.5 (< 8.0 by construction on valid Eq. (2) MSB rows)"
+      },
+      "numerical_checks": {
+        "affine_cancellation_example": {
+          "mu1": 4,
+          "mu2": 6,
+          "y1": 3,
+          "y2": 7,
+          "beta": 0.5,
+          "alpha": 2.5
+        },
+        "structural_bound_q2_msb": 7.5
+      }
+    },
+    {
+      "id": "Prop4_Manski_and_SSJARW_GlobalMax",
+      "symbolic_identities_verified": {
+        "conditional_manski_bounds": "Under verified intact compliance (p_iu = 0): L = P(C >= tau, M = 0), U* = P(C >= tau), slack removed = P(C < tau, M = 1)",
+        "unadjudicated_manski_bounds": "Under unknown intact compliance (p_ic = 0): L = 0, U* = P(C >= tau)",
+        "ssjarw_global_max_rule": "d*_{j,k} = argmin_{d in {0,1}} LLR_{j,k}(d) = 1[TPR_{j,k} < FPR_{j,k}] maximizes E[clip_{[0,10]}(10 - sum_k w_k D_k)] over all 2^(|J|*|K|) inputs"
+      },
+      "regression_tests": {
+        "discovery_msb_n": 60,
+        "lambda_msb": 1.0,
+        "inverted_judge_code_pairs": [
+          {
+            "judge": "gemini",
+            "code": "C",
+            "tpr": 0.666667,
+            "fpr": 0.758621
+          }
+        ],
+        "all_clear_score": 4.966991,
+        "true_model_maximum": 4.985245,
+        "optimal_flag_pattern": {
+          "4.1": [],
+          "claude": [],
+          "gemini": [
+            "C"
+          ],
+          "o3": []
+        },
+        "single_bit_flip_optimality_verified": true,
+        "threshold_7_unreachable": true
+      }
+    }
+  ]
+}
